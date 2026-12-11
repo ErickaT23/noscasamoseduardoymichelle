@@ -1566,7 +1566,12 @@
             function (invitados) {
                 const invitadosArray = Array.isArray(invitados) ? invitados : [];
                 state.hasRemoteInvitados = true;
-                state.invitadosMap = mergeInvitadosMaps({}, mapInvitados(invitadosArray));
+                // Firebase can contain only the migrated/edited records. Keep the
+                // local directory as a fallback so unconfirmed guests are not lost.
+                state.invitadosMap = mergeInvitadosMaps(
+                    state.fallbackInvitadosMap,
+                    mapInvitados(invitadosArray)
+                );
                 refreshView();
             },
             function (error) {
